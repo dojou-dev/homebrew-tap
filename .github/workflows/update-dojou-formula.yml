@@ -1,7 +1,7 @@
 name: Update dojou Formula
 on:
   schedule:
-    - cron: '23 7 * * *'
+    - cron: "23 7 * * *"
   workflow_dispatch:
   pull_request:
     paths:
@@ -53,7 +53,7 @@ jobs:
         if: steps.release.outputs.tag != '' || steps.release.outputs.head == 'true'
         env:
           TAG: ${{ steps.release.outputs.tag }}
-          HOMEBREW_NO_AUTO_UPDATE: '1'
+          HOMEBREW_NO_AUTO_UPDATE: "1"
         run: |
           if [[ -n "$TAG" ]]; then
             python3 scripts/update-dojou-formula.py "$TAG" "$RUNNER_TEMP/assets"
@@ -61,6 +61,7 @@ jobs:
           formula=Formula/dojou.rb
           ruby -c "$formula"
           brew tap dojou-dev/tap "$GITHUB_WORKSPACE"
+          brew trust --formula dojou-dev/tap/mozc-server-macos
           cp "$formula" "$(brew --repo dojou-dev/tap)/$formula"
           if [[ -z "$TAG" ]]; then
             brew install --HEAD dojou-dev/tap/dojou
