@@ -9,7 +9,6 @@ class Dojou < Formula
 
   depends_on arch: :arm64
   depends_on :macos
-  depends_on "dojou-dev/tap/mozc-server-macos"
 
   def install
     if build.head?
@@ -19,6 +18,20 @@ class Dojou < Formula
       bin.install "dojou"
       pkgshare.install "LICENSE", "LICENSE-Mozc"
     end
+  end
+
+  def caveats
+    <<~EOS
+      Install one conversion engine before starting dojou.
+
+      For Mozc (default), run:
+        brew install dojou-dev/tap/mozc-server-macos
+      Follow the instructions from mozc-server-macos to start its service.
+
+      For Karukan, run:
+        brew install dojou-dev/tap/karukan-server-macos
+        dojou engine use karukan
+    EOS
   end
 
   service do

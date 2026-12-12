@@ -61,7 +61,6 @@ jobs:
           formula=Formula/dojou.rb
           ruby -c "$formula"
           brew tap dojou-dev/tap "$GITHUB_WORKSPACE"
-          brew trust --formula dojou-dev/tap/mozc-server-macos
           cp "$formula" "$(brew --repo dojou-dev/tap)/$formula"
           if [[ -z "$TAG" ]]; then
             brew install --HEAD dojou-dev/tap/dojou
