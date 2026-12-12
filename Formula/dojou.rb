@@ -1,17 +1,37 @@
 class Dojou < Formula
-  desc "Local gRPC proxy for the Mozc conversion server"
+  desc "Programmable text input server"
   homepage "https://github.com/dojou-dev/dojou"
-  head "https://github.com/dojou-dev/dojou.git", branch: "main", using: :git
 
-  depends_on "go" => :build
+  head do
+    url "https://github.com/dojou-dev/dojou.git", branch: "main", using: :git
+    depends_on "go" => :build
+  end
+
   depends_on arch: :arm64
   depends_on :macos
-  depends_on "dojou-dev/tap/mozc-server-macos"
 
   def install
-    ENV["CGO_ENABLED"] = "0"
+    if build.head?
+      ENV["CGO_ENABLED"] = "0"
+      system "go", "build", *std_go_args, "./cmd/dojou"
+    else
+      bin.install "dojou"
+      pkgshare.install "LICENSE", "LICENSE-Mozc"
+    end
+  end
 
-    system "go", "build", *std_go_args, "./cmd/dojou"
+  def caveats
+    <<~EOS
+      Install one conversion engine before starting dojou.
+
+      For Mozc (default), run:
+        brew install dojou-dev/tap/mozc-server-macos
+      Follow the instructions from mozc-server-macos to start its service.
+
+      For Karukan, run:
+        brew install dojou-dev/tap/karukan-server-macos
+        dojou engine use karukan
+    EOS
   end
 
   service do
@@ -21,5 +41,6 @@ class Dojou < Formula
 
   test do
     assert_match "usage: dojou serve", shell_output("#{bin}/dojou 2>&1", 2)
+    assert_equal "dojou v#{version}", shell_output("#{bin}/dojou version").strip unless version.head?
   end
 end
