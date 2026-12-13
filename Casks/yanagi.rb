@@ -1,6 +1,6 @@
 cask "yanagi" do
-  version "0.4.3"
-  sha256 "7fe4301264061bc28199ddf58643f54752e5ffe38404b3ace78daf1c6cb191e8"
+  version "0.5.0"
+  sha256 "9d7b19e7752b61bcdf159eaac6eabdf9a89ffe4a81112853537e131d7061d31e"
 
   url "https://github.com/dojou-dev/yanagi/releases/download/v#{version}/Yanagi.zip"
   name "Yanagi"
