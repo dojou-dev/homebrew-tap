@@ -53,6 +53,7 @@ jobs:
           ruby -c "$cask"
           brew tap dojou-dev/tap "$GITHUB_WORKSPACE"
           cp "$cask" "$(brew --repo dojou-dev/tap)/$cask"
+          brew trust --cask dojou-dev/tap/yanagi
           brew fetch --cask dojou-dev/tap/yanagi
           if ! git diff --quiet -- "$cask"; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
