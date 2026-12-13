@@ -14,6 +14,14 @@ class KarukanServerMacos < Formula
     pkgshare.install "licenses", "build-info.txt", "smoke.py"
   end
 
+  def caveats
+    <<~EOS
+      The Karukan system dictionary and conversion models are installed separately.
+      For setup instructions, see "辞書と変換モデル" in the README:
+        https://github.com/dojou-dev/karukan-server-macos#辞書と変換モデル
+    EOS
+  end
+
   test do
     system "/usr/bin/python3", pkgshare/"smoke.py", bin/"karukan-imserver"
   end
