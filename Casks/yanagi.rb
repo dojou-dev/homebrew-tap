@@ -20,12 +20,12 @@ cask "yanagi" do
 
   caveats <<~EOS
     Yanagi connects to dojou via dojou.sock. To install and start dojou:
-      brew install --HEAD dojou-dev/tap/dojou
+      brew install dojou-dev/tap/dojou
       brew services start dojou
 
     If upgrading from Yanagi 0.4.1 or earlier, update your Homebrew dojou
     service before relaunching Yanagi:
-      brew upgrade --fetch-HEAD dojou-dev/tap/dojou
+      brew upgrade dojou-dev/tap/dojou
       brew services restart dojou
 
     For conversion with the Mozc engine, install and start Mozc Server:
