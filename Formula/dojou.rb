@@ -1,9 +1,9 @@
 class Dojou < Formula
   desc "Programmable text input server"
   homepage "https://github.com/dojou-dev/dojou"
-  url "https://github.com/dojou-dev/dojou/releases/download/v0.1.1/dojou_0.1.1_darwin_arm64.tar.gz"
-  version "0.1.1"
-  sha256 "e18e836f52e133915fc80356d74e9cbb4d9f743e55b2ad8cb12414f81f2b82b4"
+  url "https://github.com/dojou-dev/dojou/releases/download/v0.1.2/dojou_0.1.2_darwin_arm64.tar.gz"
+  version "0.1.2"
+  sha256 "a6422a177aaf993a6f0f36a3c900e54323b0795d2eabe28c501e48e3c2b10f1e"
 
   head do
     url "https://github.com/dojou-dev/dojou.git", branch: "main", using: :git
