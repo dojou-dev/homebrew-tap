@@ -1,10 +1,10 @@
 class MozcServerMacos < Formula
   desc "Standalone Mozc conversion server"
   homepage "https://github.com/dojou-dev/mozc-server-macos"
-  url "https://github.com/dojou-dev/mozc-server-macos/releases/download/mozc-849994351a2f420191d147ae61ddd97b573c6c0b/mozc-server-macos-arm64.tar.gz"
+  url "https://github.com/dojou-dev/mozc-server-macos/releases/download/mozc-83e3c2bc7dd937cdfaeefc12dffce68a1e4a58bb/mozc-server-macos-arm64.tar.gz"
   version "3.35.6354"
-  revision 4
-  sha256 "9b34e9b40b57a5e17f60e4286b25902261cbb549e0c3d362ff4b94e571568354"
+  revision 5
+  sha256 "61e6a651f49177c6fd5c55b8c5221568778a107f38c413928cffbbfa6abb7953"
 
   depends_on arch: :arm64
   depends_on :macos
